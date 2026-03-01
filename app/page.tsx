@@ -1,63 +1,72 @@
-import Image from "next/image";
+"use client";
+
+import Header from "./components/Header";
+import InputCard from "./components/InputCard";
+import { useState } from "react";
+
+const METER_VALUE = 0;
+const METER_LABEL = "";
+const SHORT_TERM = 0;
+const LONG_TERM = 0;
+const IMPACT_DESC = "";
 
 export default function Home() {
+  const [scenario, setScenario] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isFinished, setIsFinished] = useState(false);
+
+  function handleSubmit() {
+    if (!scenario.trim()) return;
+    setIsLoading(true);
+    setHasSubmitted(false);
+    setIsFinished(false);
+    setActiveIndex(0);
+    setTimeout(() => {
+      setIsLoading(false);
+      setHasSubmitted(true);
+    }, 700);
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="node-canvas relative min-h-screen overflow-x-hidden pb-40 bg-zinc-950">
+      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-zinc-950 mx-auto">
+
+        {/* Header */}
+        <Header />
+
+        {/* Scenario Input */}
+        <div className="flex justify-center px-4 w-full">
+          <div
+            id="input-node"
+            className="w-full max-w-sm rounded-2xl border border-white/10 bg-zinc-900/80 p-5 shadow-[0_0_60px_rgba(99,102,241,0.15)] backdrop-blur-xl"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">
+              Your Scenario
+            </p>
+            <textarea
+              rows={3}
+              className="w-full resize-none bg-transparent text-sm text-white placeholder:text-white/20 focus:outline-none"
+              placeholder='"Should I quit my job to travel the world?"'
+              value={scenario}
+              onChange={(e) => setScenario(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === "Enter") handleSubmit();
+              }}
+              disabled={isLoading}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="mt-3 flex items-center justify-between border-t border-white/8 pt-3">
+              <span className="text-[10px] text-white/20">⌘ Enter</span>
+              <button
+                onClick={handleSubmit}
+                disabled={isLoading || !scenario.trim()}
+                className="rounded-lg bg-indigo-500 px-5 py-1.5 text-xs font-bold text-white transition-all hover:bg-indigo-400 disabled:opacity-30 disabled:cursor-not-allowed"
+              >
+                {isLoading ? "Analyzing…" : "Analyze →"}
+              </button>
+            </div>
+          </div>
         </div>
       </main>
     </div>
