@@ -128,16 +128,27 @@ function rollCircumstance(circ: ApiCircumstance): ResolvedCircumstance {
   return { text: circ.text, triggered: true, modifier };
 }
 
+// Walk up offsetParent chain to get position relative to `container`.
+// This is purely DOM-layout based — completely unaffected by scroll position.
+function getOffsetPos(el: HTMLElement, container: HTMLElement): { x: number; y: number; w: number; h: number } {
+  let x = 0, y = 0;
+  let cur: HTMLElement | null = el;
+  while (cur && cur !== container) {
+    x += cur.offsetLeft;
+    y += cur.offsetTop;
+    cur = cur.offsetParent as HTMLElement | null;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
 function getRightPort(el: HTMLElement, container: HTMLElement) {
-  const er = el.getBoundingClientRect();
-  const cr = container.getBoundingClientRect();
-  return { x: er.right - cr.left, y: er.top - cr.top + er.height / 2 };
+  const p = getOffsetPos(el, container);
+  return { x: p.x + p.w, y: p.y + p.h / 2 };
 }
 
 function getLeftPort(el: HTMLElement, container: HTMLElement) {
-  const er = el.getBoundingClientRect();
-  const cr = container.getBoundingClientRect();
-  return { x: er.left - cr.left, y: er.top - cr.top + er.height / 2 };
+  const p = getOffsetPos(el, container);
+  return { x: p.x, y: p.y + p.h / 2 };
 }
 
 function bezier(x1: number, y1: number, x2: number, y2: number) {
@@ -617,6 +628,7 @@ export default function Home() {
       {analysis && (
         <div
           ref={scrollerRef}
+          data-scroller
           className="relative flex-1 overflow-x-auto pb-24 pt-20"
           style={{ scrollBehavior: "smooth" }}
         >
