@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MindSplit
+
+**MindSplit** is an AI-powered decision analysis tool that visualises the logical and emotional paths of any meaningful decision you're facing — step by step, as an interactive node graph.
+
+Describe your scenario. Watch it split into two paths. Choose your steps. See where each decision leads.
+
+---
+
+## Features
+
+- **Dual-path node graph** — logical (Jekyll) vs emotional (Hyde) paths rendered as a horizontal Blender-style graph with animated SVG bezier connectors
+- **Step-by-step progression** — reveal one column at a time; each choice shapes the path forward
+- **Coin-flip external circumstances** — random real-world events that modify outcomes at each step
+- **Short-term & long-term impact scores** — tracked cumulatively as you build your path
+- **Smart input validation** — client-side heuristics + AI-powered classifier reject vague, trivial, or non-decision inputs before hitting the main API
+- **How-to guide** — built-in modal walkthrough, auto-shown on first visit
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| AI | [Google Gemini 2.5 Flash](https://ai.google.dev) via `@google/generative-ai` |
+| Deployment | [Vercel](https://vercel.com) |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone & install
+
+```bash
+git clone https://github.com/Hestone/MindSplit.git
+cd mindsplit
+npm install
+```
+
+### 2. Set up your Gemini API key
+
+Create a `.env.local` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+Get a free API key at [aistudio.google.com](https://aistudio.google.com).
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+app/
+├── page.tsx              # Main UI — node graph, state, interaction logic
+├── globals.css           # Canvas background, node animations, transition classes
+├── layout.tsx            # Root layout
+├── components/
+│   ├── Header.tsx        # MindSplit gradient title
+│   └── InputCard.tsx     # (reserved)
+└── api/
+    └── analyze/
+        └── route.tsx     # POST /api/analyze — Gemini classifier + generation
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How It Works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Describe** a real decision or dilemma you're facing
+2. MindSplit validates your input (client-side heuristics → AI classifier)
+3. Gemini generates 4 logical steps, 4 emotional steps, and 4 external circumstances
+4. The node graph renders — choose **Logical** or **Emotional** at each step
+5. A random circumstance event fires at each step, modifying your score
+6. After 4 steps, your final impact scores and a summary are revealed
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev      # Start development server
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
+
+---
+
+## License
+
+[MIT](./LICENSE)
