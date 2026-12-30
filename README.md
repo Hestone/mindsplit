@@ -4,6 +4,9 @@
 
 Describe your scenario. Watch it split into two paths. Choose your steps. See where each decision leads.
 
+Try it out:
+https://mind-split.vercel.app/
+
 ---
 
 ## Features
